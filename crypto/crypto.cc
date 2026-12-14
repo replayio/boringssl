@@ -97,7 +97,10 @@ void bssl::OPENSSL_init_cpuid() {
   if (RecordReplay_IsReplaying()) {
     return;
   }
+  // The replay doesn't make this call, so it can't be in the recording either.
+  RecordReplay_BeginDisallowEvents("OPENSSL_init_cpuid");
   CRYPTO_once(&once, OPENSSL_cpuid_setup);
+  RecordReplay_EndDisallowEvents();
 }
 #endif
 
