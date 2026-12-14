@@ -49,3 +49,29 @@ uintptr_t RecordReplay_Value(const char* why, uintptr_t value) {
   typedef uintptr_t (*RecordReplayValueFn)(const char*, uintptr_t);
   return ((RecordReplayValueFn)fnptr)(why, value);
 }
+
+void RecordReplay_BeginDisallowEvents(const char* label) {
+  static void* fnptr;
+  if (!fnptr) {
+    fnptr = LookupRecordReplaySymbol("RecordReplayBeginDisallowEventsWithLabel");
+  }
+  if (fnptr == (void*)1) {
+    return;
+  }
+
+  typedef void (*RecordReplayBeginDisallowEventsFn)(const char*);
+  ((RecordReplayBeginDisallowEventsFn)fnptr)(label);
+}
+
+void RecordReplay_EndDisallowEvents(void) {
+  static void* fnptr;
+  if (!fnptr) {
+    fnptr = LookupRecordReplaySymbol("RecordReplayEndDisallowEvents");
+  }
+  if (fnptr == (void*)1) {
+    return;
+  }
+
+  typedef void (*RecordReplayEndDisallowEventsFn)(void);
+  ((RecordReplayEndDisallowEventsFn)fnptr)();
+}

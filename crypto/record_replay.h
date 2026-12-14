@@ -10,4 +10,9 @@ int RecordReplay_IsReplaying(void);
 // |value| when not recording/replaying.
 uintptr_t RecordReplay_Value(const char* why, uintptr_t value);
 
+// Mark a section in which the current thread adds nothing to the recording, for
+// code that runs at different points when recording and replaying.
+void RecordReplay_BeginDisallowEvents(const char* label);
+void RecordReplay_EndDisallowEvents(void);
+
 #endif // OPENSSL_HEADER_RECORD_REPLAY_H

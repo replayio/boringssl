@@ -174,7 +174,12 @@ void CRYPTO_library_init(void) {
   // with an internal lazy-init mechanism that would handle things correctly
   // in-library. https://crbug.com/542879
 #if defined(BORINGSSL_NO_STATIC_INITIALIZER)
+  // [RecordReplay] The replay doesn't make this call wherever the recording
+  // does (callers which are skipped when replaying), so it can't be in the
+  // recording either.
+  RecordReplay_BeginDisallowEvents("CRYPTO_library_init");
   CRYPTO_once(&once, do_library_init);
+  RecordReplay_EndDisallowEvents();
 #endif
 }
 
